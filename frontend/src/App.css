@@ -553,25 +553,3 @@ button {
     grid-template-columns: 1fr;
   }
 }
-.backend-status {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  background: #163c2c;
-  color: #4ade80;
-  padding: 10px 16px;
-  border-radius: 25px;
-  font-size: 13px;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  z-index: 1000;
-}
-
-.status-dot {
-  width: 8px;
-  height: 8px;
-  background: #4ade80;
-  border-radius: 50%;
-}

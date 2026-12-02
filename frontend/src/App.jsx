@@ -2,29 +2,49 @@
 import { useState, useEffect } from 'react';
 import './App.css'
 import { jsPDF } from 'jspdf';
+import * as pdfjsLib from 'pdfjs-dist';
+import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+
+pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrl;
+
+// Extract raw text from a PDF file, entirely in the browser
+async function extractPdfText(file) {
+  const arrayBuffer = await file.arrayBuffer();
+  const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+  let fullText = '';
+
+  for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+    const page = await pdf.getPage(pageNumber);
+    const textContent = await page.getTextContent();
+    fullText += textContent.items.map((item) => item.str).join(' ') + '\n';
+  }
+
+  return fullText.trim();
+}
+
+function parseInvoiceDetails(text) {
+  const get = (pattern, fallback = 'Not Found') =>
+    text.match(pattern)?.[1]?.trim() || fallback;
+
+  return {
+    invoiceNumber: get(/Invoice Number:\s*(.+)/i),
+    invoiceDate: get(/Invoice Date:\s*(.+)/i),
+    gstin: get(/GSTIN:\s*([A-Z0-9]{15})/i),
+    totalAmount: get(/Grand Total:\s*([\d,.]+)/i),
+    subtotal: get(/Subtotal:\s*([\d,.]+)/i),
+    gstAmount: get(/GST \(18%\):\s*([\d,.]+)/i),
+    paymentStatus: get(/Payment Status:\s*(.+)/i)
+  };
+}
 
 function App() {
-
-  const [backendStatus, setBackendStatus] = useState('Checking...');
-
-  useEffect(() => {
-    fetch('http://localhost:5000/api/health')
-      .then((response) => response.json())
-      .then((data) => {
-        setBackendStatus(data.message);
-      })
-      .catch(() => {
-        setBackendStatus('Backend connection failed!');
-      });
-  }, []);
-
   const [activeTab, setActiveTab] = useState('Overview')
 
   const [selectedFile, setSelectedFile] = useState(null)
   const [uploading, setUploading] = useState(false)
   const [invoiceData, setInvoiceData] = useState(null)
   const [uploadError, setUploadError] = useState('')
-  // Upload Invoice to Backend
+  // Process the invoice PDF entirely in the browser
   const handleUpload = async () => {
     if (!selectedFile) {
       setUploadError('Please select a PDF invoice first.')
@@ -36,21 +56,11 @@ function App() {
     setInvoiceData(null)
 
     try {
-      const formData = new FormData()
-      formData.append('invoice', selectedFile)
+      const extractedText = await extractPdfText(selectedFile)
+      const invoiceDetails = parseInvoiceDetails(extractedText)
 
-      const response = await fetch('http://localhost:5000/api/upload', {
-        method: 'POST',
-        body: formData
-      })
-
-      const data = await response.json()
-
-      if (!response.ok || !data.success) {
-        throw new Error(data.message || 'Invoice upload failed.')
-      }
       const isDuplicate = invoices.some(
-        (invoice) => invoice.id === data.invoiceDetails.invoiceNumber
+        (invoice) => invoice.id === invoiceDetails.invoiceNumber
       )
 
       if (isDuplicate) {
@@ -59,21 +69,23 @@ function App() {
         document.getElementById('invoice-upload').value = ''
         return
       }
-      setInvoiceData(data.invoiceDetails)
+      setInvoiceData(invoiceDetails)
       setSelectedFile(null)
       setInvoices((previousInvoices) => [
         {
-          id: data.invoiceDetails.invoiceNumber,
+          id: invoiceDetails.invoiceNumber,
           vendor: selectedFile.name.replace('.pdf', ''),
-          date: data.invoiceDetails.invoiceDate,
-          amount: `₹${data.invoiceDetails.totalAmount}`,
+          date: invoiceDetails.invoiceDate,
+          amount: `₹${invoiceDetails.totalAmount}`,
           status: 'Verified'
         },
         ...previousInvoices
       ])
       alert('Invoice uploaded and processed successfully!')
     } catch (error) {
-      setUploadError(error.message)
+      setUploadError(
+        error.message || 'Failed to read the PDF. Please try a different file.'
+      )
     } finally {
       setUploading(false)
     }
@@ -131,13 +143,6 @@ function App() {
 
   return (
     <div className="app-container">
-      <div className="backend-status">
-        <span className="status-dot"></span>
-        {backendStatus === 'InvoiceIQ Backend is running successfully!'
-          ? 'Backend Connected'
-          : backendStatus}
-      </div>
-
       <aside className="sidebar">
         <div className="brand">
           <div className="brand-icon">✦</div>
