@@ -1,118 +1,146 @@
-# InvoiceIQ – Invoice Management Dashboard
+# InvoiceIQ – Invoice Management Dashboard | Mohit Suryawanshi
 
-InvoiceIQ is a React-based web application designed to simplify invoice management through an interactive dashboard.
+## The problem, in my words
 
-Users can manage invoice records, monitor invoice statistics, search and filter invoices, view invoice details, and download invoice information as PDF.
+Managing invoices manually can be time-consuming and confusing. Businesses need a simple way to view, organize, search, and track invoices without maintaining multiple spreadsheets or physical records.
 
-## Features
+InvoiceIQ aims to solve this problem by providing a simple and user-friendly invoice management dashboard where users can manage invoice information from one place.
 
-- Interactive invoice dashboard
-- Dashboard statistics and recent activity
-- Invoice records management
-- Search invoices by invoice ID or vendor name
-- Filter invoices by payment status
-- Edit invoice details
-- Delete invoices with confirmation
-- View complete invoice information
-- Download invoice details as PDF
-- LocalStorage-based data persistence
+## Questions I asked (and the answers), and questions I'd still ask
 
-## Technology Stack
+### Questions I asked
 
-**Frontend**
+1. **How can invoice information be displayed in an organized dashboard?**
+   - By using a structured invoice table and dashboard summary cards.
+
+2. **How can users find a particular invoice quickly?**
+   - By implementing search functionality.
+
+3. **How can users filter invoices based on their status?**
+   - By providing status filters.
+
+4. **How can invoice information remain available after refreshing the page?**
+   - By using browser Local Storage.
+
+5. **Is a backend and database necessary for this version?**
+   - No. This version uses frontend technologies and Local Storage for data persistence.
+
+### Questions I'd still ask
+
+1. Should the application support multiple users with separate accounts?
+2. Should invoices be stored in a cloud database?
+3. Should users be able to upload and automatically extract invoice details from PDF files?
+4. Should the application support GST calculations and automated reports?
+5. Should users receive reminders for pending invoices?
+
+## Assumptions I made
+
+- The application is initially designed for individual users.
+- Users can manage invoice information through a browser.
+- Local Storage is sufficient for saving data in the current version.
+- A backend server and external database are not required for the current scope.
+- The application should have a simple, responsive, and user-friendly interface.
+
+## What I built and how to run it
+
+I built **InvoiceIQ**, a frontend-based invoice management dashboard.
+
+### Technologies used
+
 - React.js
 - Vite
 - JavaScript
+- HTML
 - CSS
+- Local Storage
+- jsPDF (for PDF generation, if enabled in the current implementation)
 
-**Libraries**
-- jsPDF
+### Main features
 
-## Project Structure
+- Invoice dashboard
+- Invoice listing
+- Search invoices
+- Filter invoices by status
+- Store invoice data using Local Storage
+- Responsive user interface
+- Invoice PDF generation (if implemented in the current version)
 
-```text
-InvoiceIQ/
-├── public/
-├── src/
-│   ├── App.jsx
-│   ├── App.css
-│   └── main.jsx
-├── index.html
-├── package.json
-├── package-lock.json
-├── vite.config.js
-├── .gitignore
-└── README.md
-```
+### How to run the project
 
-## Getting Started
+1. Clone the repository:
 
-### 1. Clone the repository
+   ```bash
+   git clone https://github.com/mohit7115/InvoiceIQ.git
+   ```
 
-```bash
-git clone https://github.com/mohit7115/InvoiceIQ.git
-cd InvoiceIQ
-```
+2. Open the project folder:
 
-### 2. Navigate to the frontend directory
+   ```bash
+   cd InvoiceIQ
+   ```
 
-```bash
-cd InvoiceIQ```
+3. Install dependencies:
 
-### 3. Install dependencies
+   ```bash
+   npm install
+   ```
 
-```bash
-npm install
-```
+4. Start the development server:
 
-### 4. Start the development server
+   ```bash
+   npm run dev
+   ```
 
-```bash
-npm run dev
-```
+5. Open the local URL displayed in the terminal, usually:
 
-Open the application at:
+   `http://localhost:5173`
 
-http://localhost:5173
+## How I checked it works
 
-## Build for Production
+- Started the application using the Vite development server.
+- Checked whether the dashboard loads correctly.
+- Verified that invoice information is displayed.
+- Tested invoice search functionality.
+- Tested status filtering.
+- Checked whether saved data remains available after refreshing the page.
+- Ran the production build using `npm run build`.
 
-To create a production build, run:
+## How I used AI tools
 
-```bash
-npm run build
-```
+I used ChatGPT as a development assistant during this project.
 
-The generated production files will be available in the `dist` directory.
+AI helped me with:
 
-## Testing
+- Understanding the project requirements.
+- Planning the application structure.
+- Writing and improving React components.
+- Fixing coding errors.
+- Implementing search and filtering functionality.
+- Understanding Local Storage and frontend data management.
+- Preparing project documentation and testing steps.
 
-The application was checked for:
+I reviewed and tested the implementation while developing the application.
 
-- Dashboard rendering
-- Invoice search and filtering
-- Editing and deleting invoice records
-- Invoice details display
-- PDF download
-- LocalStorage persistence
-- Production build
+## What I'd do next with more time
 
-## Future Improvements
+- Add user authentication.
+- Add cloud-based database integration.
+- Implement automatic invoice data extraction using OCR.
+- Add GST calculation and reporting features.
+- Add invoice reminders and notifications.
+- Improve PDF export and invoice templates.
+- Add advanced analytics and dashboard charts.
 
-- AI-powered invoice data extraction
-- GSTIN verification
-- Duplicate invoice detection
-- Cloud database integration
-- User authentication
-- Advanced analytics and reporting
-- Cloud deployment
+## Live Deployment
 
-## Author
+**Live Application:
 
-**Mohit Suryawanshi**
+https://invoiceiq-3hn1.netlify.app
 
-Project: InvoiceIQ – Invoice Management Dashboard
+The application is deployed and can be accessed directly through the live link without installing it locally.
 
-## Repository
+## Demo: 3–5 Minute Video
 
-https://github.com/mohit7115/InvoiceIQ
+**Demo Video:** 
+
+https://drive.google.com/file/d/1OHWnWW7tEwf073JE5jeE1ECyTDiVHyNo/view?usp=sharing
